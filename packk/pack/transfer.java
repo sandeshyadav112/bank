@@ -38,8 +38,9 @@ public class transfer {
 
                         String query3="select bal from account where acc=?";
                         PreparedStatement ps3=con.prepareStatement(query3);
+                    
                         ps3.setString(1, newacc);
-                        ResultSet rs1=ps.executeQuery();
+                        ResultSet rs1=ps3.executeQuery();
                         if(rs1.next()){
                         double newbal=rs1.getDouble("bal");
                         double fbal=newbal+amount;
@@ -48,12 +49,19 @@ public class transfer {
                         ps2.setDouble(1, fbal);
                         ps2.setString(2, newacc);
                          ps2.executeUpdate();
-                        }            
+                        }  
+                         else{
+                 System.out.println("Account: "+newacc+" Not Exist");
+            }          
             }
-            else{
+             else{
+                 System.out.println("Account:  "+acc+" have not sufficient balance");
+            }
+           
+        }
+         else{
                  System.out.println("Account:"+acc+" Not Exist");
             }
-        }
 
            
         }
