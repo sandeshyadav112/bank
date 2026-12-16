@@ -41,8 +41,8 @@ public class transfer {
                         ps3.setString(1, newacc);
                         ResultSet rs1=ps.executeQuery();
                         if(rs1.next()){
-                        double fbal=rs1.getDouble("bal");
-                        fbal+=amount;
+                        double newbal=rs1.getDouble("bal");
+                        double fbal=newbal+amount;
                         String query2="update account set bal=? where acc=?";
                         PreparedStatement ps2=con.prepareStatement(query2);
                         ps2.setDouble(1, fbal);
